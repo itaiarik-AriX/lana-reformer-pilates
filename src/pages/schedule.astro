@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SITE = 'https://www.lanareformer.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+
+const fixedClasses = [
+  { day: 'Thursday', time: '10:30am', name: 'Postnatal (Baby Friendly)', desc: 'Babies welcome alongside you. Medical clearance required.' },
+];
+---
+
+<BaseLayout title="Schedule — Lana Reformer Pilates" description="Our weekly Reformer Pilates timetable. Book classes through the Momence portal.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Schedule</div>
+    <h1 class="page-hero-title">Find your <em>slot.</em></h1>
+    <p class="page-hero-sub">The live timetable updates weekly. Tap below to see what's on and book your class through the Momence portal.</p>
+    <div class="hero-ctas">
+      <a href={BOOK_URL} target="_blank" rel="noopener" class="magnetic-btn">See live timetable</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">— Fixed in the week</div>
+    <h2 class="section-title">Always <em>on.</em></h2>
+    <div class="fixed-grid">
+      {fixedClasses.map(c => (
+        <a href={BOOK_URL} target="_blank" rel="noopener" class="card fixed-card">
+          <div class="fixed-time">
+            <div class="fixed-day">{c.day}</div>
+            <div class="fixed-hour">{c.time}</div>
+          </div>
+          <div class="fixed-meta">
+            <h3 class="fixed-name">{c.name}</h3>
+            <p class="fixed-desc">{c.desc}</p>
+          </div>
+          <div class="fixed-cta">Book<span>→</span></div>
+        </a>
+      ))}
+    </div>
+    <p class="schedule-note">Beginner, All Levels, and Women's Only classes run throughout the week. The full schedule (with all class times and dates) lives on the booking portal.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label">— Before your first class</div>
+    <h2 class="section-title">A few <em>good things</em> to know.</h2>
+    <div class="info-grid">
+      <div class="card info-card">
+        <div class="info-num">01</div>
+        <h3 class="info-name">Arrive early</h3>
+        <p class="info-body">5–10 minutes before class. New to the reformer? Add 10 minutes for a pre-class induction — we'll show you how the springs and equipment work.</p>
+      </div>
+      <div class="card info-card">
+        <div class="info-num">02</div>
+        <h3 class="info-name">Grip socks required</h3>
+        <p class="info-body">For safety and hygiene. Don't have any? We sell them at reception for £5.</p>
+      </div>
+      <div class="card info-card">
+        <div class="info-num">03</div>
+        <h3 class="info-name">Tell us about injuries</h3>
+        <p class="info-body">If you have any injuries, medical conditions, or are pregnant, please tell the teacher before each class so we can adapt.</p>
+      </div>
+      <div class="card info-card">
+        <div class="info-num">04</div>
+        <h3 class="info-name">Late entry not permitted</h3>
+        <p class="info-body">For safety, we can't let you in once the class has started. Aim early.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2 class="cta-title">Ready to <em>book?</em></h2>
+    <p class="cta-sub">Three classes for £48 — new clients only, valid one month.</p>
+    <a href="https://momence.com/Lana-Reformer/membership/Intro-Offer%3A-3-Classes/574950" target="_blank" rel="noopener" class="magnetic-btn">Get the intro</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub {
+    font-size: 1.1rem;
+    color: var(--fg-dim);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .section { padding: 4rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(217, 119, 87, 0.15);
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(217, 119, 87, 0.4); }
+
+  .fixed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .fixed-card {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+  }
+  .fixed-time { display: flex; flex-direction: column; gap: 0.25rem; }
+  .fixed-day {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .fixed-hour {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-style: italic;
+    letter-spacing: -1px;
+    color: var(--fg);
+  }
+  .fixed-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.3rem;
+  }
+  .fixed-desc { color: var(--fg-dim); line-height: 1.5; font-size: 0.9rem; }
+  .fixed-cta {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .schedule-note {
+    color: var(--fg-dim);
+    font-style: italic;
+    line-height: 1.7;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(217, 119, 87, 0.15);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .info-card { padding: 2rem; }
+  .info-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .info-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+  .info-body { color: var(--fg-dim); line-height: 1.7; font-size: 0.95rem; }
+
+  .magnetic-btn {
+    display: inline-block;
+    padding: 1.1rem 2.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .magnetic-btn:hover { background: var(--accent-warm); transform: translateY(-2px); }
+
+  .cta-banner {
+    margin: 3rem auto 0;
+    padding: 5rem 3rem;
+    max-width: 1400px;
+    text-align: center;
+    background: var(--bg-soft);
+    border-top: 1px solid rgba(217, 119, 87, 0.15);
+    border-bottom: 1px solid rgba(217, 119, 87, 0.15);
+  }
+  .cta-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    margin-bottom: 1rem;
+  }
+  .cta-title em { font-style: italic; color: var(--accent); }
+  .cta-sub {
+    color: var(--fg-dim);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .fixed-card { grid-template-columns: 1fr; gap: 1rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 3rem 1.5rem; }
+  }
+</style>
